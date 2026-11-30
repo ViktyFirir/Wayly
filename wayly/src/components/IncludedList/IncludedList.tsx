@@ -9,7 +9,8 @@ type IncludedListProps = {
 
 function IncludedList({ items }: IncludedListProps) {
   return (
-    <section className="included" aria-label="Что включено">
+    <section className="included">
+      <h2 className="visually-hidden">Что включено</h2>
       <ul className="included__list">
         {items.map((item) => (
           <li key={`${item.kind}-${item.text}`} className="included__item">

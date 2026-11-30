@@ -18,8 +18,8 @@ function ProgramSection({ steps }: ProgramSectionProps) {
           <div key={`${step.dayFrom}-${step.dayTo}`} className="program__step">
             <h3 className="program__days">{formatProgramDays(step)}</h3>
             <ul className="program__items">
-              {step.items.map((item) => (
-                <li key={item}>{item}</li>
+              {step.items.map((item, index) => (
+                <li key={`${index}-${item}`}>{item}</li>
               ))}
             </ul>
           </div>
