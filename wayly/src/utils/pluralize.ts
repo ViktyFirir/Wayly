@@ -3,6 +3,8 @@ export type PluralForms = readonly [string, string, string]
 export const tourForms: PluralForms = ['тур', 'тура', 'туров']
 export const dayForms: PluralForms = ['день', 'дня', 'дней']
 export const nightForms: PluralForms = ['ночь', 'ночи', 'ночей']
+export const adultForms: PluralForms = ['взрослый', 'взрослых', 'взрослых']
+export const childForms: PluralForms = ['ребёнок', 'ребёнка', 'детей']
 
 export function pluralize(count: number, forms: PluralForms): string {
   const [one, few, many] = forms
