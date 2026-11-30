@@ -22,11 +22,10 @@
   border-radius: var(--radius-card);
   background: var(--color-card);
   box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
-  cursor: pointer;
 }
 
-.gallery__photo:disabled {
-  cursor: default;
+.gallery__photo--active {
+  cursor: pointer;
 }
 
 .gallery__image {
@@ -131,7 +130,6 @@
   bottom: 12px;
 }
 
-.gallery__photo:focus-visible,
 .gallery__arrow:focus-visible,
 .gallery__peek:focus-visible {
   outline: 2px solid var(--color-accent);

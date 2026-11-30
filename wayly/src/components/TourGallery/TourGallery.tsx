@@ -7,7 +7,7 @@ type Direction = 'next' | 'prev'
 type TourGalleryProps = {
   images: string[]
   alt: string
-
+  /** то, что лежит поверх фото, например плашка с ценой */
   children?: ReactNode
 }
 
@@ -17,7 +17,6 @@ function pad(value: number): string {
 
 function TourGallery({ images, alt, children }: TourGalleryProps) {
   const [index, setIndex] = useState(0)
-  // куда «поехало» фото: от этого зависит направление анимации
   const [direction, setDirection] = useState<Direction>('next')
   const total = images.length
 
@@ -45,19 +44,18 @@ function TourGallery({ images, alt, children }: TourGalleryProps) {
             type="button"
             className="gallery__peek gallery__peek--top"
             onClick={prev}
-            aria-label="Предыдущее фото"
+            tabIndex={-1}
+            aria-hidden="true"
           >
             <img src={images[prevIndex]} alt="" />
           </button>
         )}
 
         <div className="gallery__main">
-          <button
-            type="button"
-            className="gallery__photo"
-            onClick={next}
-            disabled={!canSwitch}
-            aria-label="Следующее фото"
+          {/* клик по фото — удобство для мыши; с клавиатуры листают стрелками ниже */}
+          <div
+            className={`gallery__photo${canSwitch ? ' gallery__photo--active' : ''}`}
+            onClick={canSwitch ? next : undefined}
           >
             <img
               key={index}
@@ -65,7 +63,7 @@ function TourGallery({ images, alt, children }: TourGalleryProps) {
               src={images[index]}
               alt={`${alt}, фото ${index + 1}`}
             />
-          </button>
+          </div>
 
           {canSwitch && (
             <>
@@ -96,7 +94,8 @@ function TourGallery({ images, alt, children }: TourGalleryProps) {
             type="button"
             className="gallery__peek gallery__peek--bottom"
             onClick={next}
-            aria-label="Следующее фото"
+            tabIndex={-1}
+            aria-hidden="true"
           >
             <img src={images[nextIndex]} alt="" />
           </button>
@@ -112,7 +111,7 @@ function TourGallery({ images, alt, children }: TourGalleryProps) {
         )}
       </div>
 
-      <figcaption className="gallery__counter">
+      <figcaption className="gallery__counter" aria-live="polite">
         {pad(index + 1)} / {pad(total)}
       </figcaption>
     </figure>
