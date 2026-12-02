@@ -1,0 +1,21 @@
+.booking-page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--color-background);
+}
+
+.booking-page__main {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: var(--spacing-xl) var(--spacing-lg) 96px;
+}
+
+.booking-page__title {
+  margin: 0 0 var(--spacing-xl);
+  font-family: var(--font-serif);
+  font-size: clamp(36px, 6vw, 56px);
+  font-weight: 400;
+}
