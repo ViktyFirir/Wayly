@@ -4,28 +4,31 @@
   justify-content: space-between;
   gap: var(--spacing-lg);
   width: 100%;
-  max-width: var(--container-width);
+  max-width: 1272px;
   margin: 0 auto;
-  padding: var(--spacing-xl) var(--spacing-lg);
+  padding: 40px var(--spacing-lg) var(--spacing-lg);
 }
 
 .booking-topbar__logo {
-  height: 30px;
+  height: 40px;
   width: auto;
 }
 
 .booking-topbar__back {
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--bk-line);
   font-size: var(--font-medium);
-  color: var(--color-muted);
-  transition: color 0.25s ease;
+  color: var(--bk-muted);
+  transition: color 0.25s ease, border-color 0.25s ease;
 }
 
 .booking-topbar__back:hover {
+  border-color: var(--color-text);
   color: var(--color-text);
 }
 
 .booking-topbar__back:focus-visible,
 .booking-topbar__brand:focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--bk-gold);
   outline-offset: 4px;
 }
