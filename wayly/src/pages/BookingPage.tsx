@@ -1,21 +1,74 @@
 import { useState } from 'react'
 import { useParams } from 'react-router'
+import BookingForm from '../components/BookingForm/BookingForm'
 import BookingSummary from '../components/BookingSummary/BookingSummary'
 import BookingTopbar from '../components/BookingTopbar/BookingTopbar'
 import NotFound from '../components/NotFound/NotFound'
 import { getTourById } from '../data/tours'
+import type { BookingFormValues, Tour } from '../types'
+import { parseCount } from '../utils/parseCount'
 import './BookingPage.css'
 
-const DEFAULT_ADULTS = 2
-const DEFAULT_CHILDREN = 0
+const initialValues: BookingFormValues = {
+  firstName: '',
+  lastName: '',
+  email: '',
+  phone: '',
+  startDate: '',
+  duration: '',
+  adults: '2',
+  children: '0',
+  comment: '',
+  contactMethod: 'phone',
+}
+
+type BookingContentProps = {
+  tour: Tour
+}
+
+function BookingContent({ tour }: BookingContentProps) {
+  const [values, setValues] = useState(initialValues)
+  const [isReady, setIsReady] = useState(false)
+
+  return (
+    <div className="booking-page">
+      <BookingTopbar tourId={tour.id} />
+
+      <main className="booking-page__main">
+        <p className="booking-page__eyebrow">Бронирование путешествия</p>
+        <h1 className="booking-page__title">Оформление заказа</h1>
+        <p className="booking-page__lead">
+          Заполните данные для бронирования. Мы свяжемся с вами, чтобы подтвердить детали поездки.
+        </p>
+
+        <div className="booking-page__layout">
+          <div>
+            <BookingForm
+              tour={tour}
+              values={values}
+              onChange={setValues}
+              onSubmit={() => setIsReady(true)}
+            />
+            {isReady && (
+              <p className="booking-page__ready" role="status">
+                Форма заполнена верно. Отправка появится на следующем этапе.
+              </p>
+            )}
+          </div>
+
+          <BookingSummary
+            tour={tour}
+            adults={parseCount(values.adults)}
+            children={parseCount(values.children)}
+          />
+        </div>
+      </main>
+    </div>
+  )
+}
 
 function BookingPage() {
   const { id } = useParams()
-  // состояние объявляем до проверки тура: хуки нельзя вызывать после раннего return
-  // (поля для изменения чисел появятся на следующем этапе, пока работаем со значениями по умолчанию)
-  const [adults] = useState(DEFAULT_ADULTS)
-  const [children] = useState(DEFAULT_CHILDREN)
-
   const tour = id === undefined ? undefined : getTourById(id)
 
   if (tour === undefined) {
@@ -29,16 +82,7 @@ function BookingPage() {
     )
   }
 
-  return (
-    <div className="booking-page">
-      <BookingTopbar tourId={tour.id} />
-
-      <main className="booking-page__main">
-        <h1 className="booking-page__title">Оформление заказа</h1>
-        <BookingSummary tour={tour} adults={adults} children={children} />
-      </main>
-    </div>
-  )
+  return <BookingContent key={tour.id} tour={tour} />
 }
 
 export default BookingPage

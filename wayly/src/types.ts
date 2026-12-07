@@ -1,3 +1,5 @@
+import type { ContactMethod } from './data/contactMethods'
+
 export type TourType = 'excursion' | 'beach' | 'author'
 
 export type IncludedKind =
@@ -28,14 +30,15 @@ export interface Place {
 export interface Tour {
   id: string
   title: string
-
+  /** например, «Греция · остров Санторини» */
   subtitle: string
   country: string
   type: TourType
   days: number
   price: number
- 
+  /** город вылета в родительном падеже, для подписи «вылет из …» */
   departure: string
+  /** максимальный размер группы, человек */
   groupSize: number
   description: string
   image: string
@@ -55,4 +58,45 @@ export interface MenuItem {
   position: 'left' | 'right'
   /** адрес страницы; если не задан, ссылка пока ничего не делает */
   to?: string
+}
+
+/** Значения полей формы бронирования: всё строки, как в input */
+export interface BookingFormValues {
+  firstName: string
+  lastName: string
+  email: string
+  phone: string
+  startDate: string
+  duration: string
+  adults: string
+  children: string
+  comment: string
+  contactMethod: ContactMethod
+}
+
+export type BookingFieldName = keyof BookingFormValues
+
+/** Ошибка есть только у тех полей, где значение неверное */
+export type BookingFormErrors = Partial<Record<BookingFieldName, string>>
+
+export type BookingStatus = 'new' | 'confirmed' | 'cancelled'
+
+export interface Booking {
+  id: string
+  tourId: string
+  firstName: string
+  lastName: string
+  email: string
+  phone: string
+  startDate: string
+  /** продолжительность в днях */
+  duration: number
+  adults: number
+  children: number
+  comment: string
+  contactMethod: ContactMethod
+  totalPrice: number
+  /** момент отправки, ISO-строка */
+  createdAt: string
+  status: BookingStatus
 }

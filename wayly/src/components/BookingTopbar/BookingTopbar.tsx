@@ -3,11 +3,9 @@ import logo from '../../assets/logo.png'
 import './BookingTopbar.css'
 
 type BookingTopbarProps = {
-  /** страница тура, на которую ведёт «Вернуться к туру» */
   tourId: string
 }
 
-// Вместо шапки на странице оформления: только логотип и возврат к туру
 function BookingTopbar({ tourId }: BookingTopbarProps) {
   return (
     <header className="booking-topbar">
