@@ -1,13 +1,19 @@
 import { useState } from 'react'
 import { useParams } from 'react-router'
+import BookingSuccess from '../components/BookingSuccess/BookingSuccess'
 import BookingForm from '../components/BookingForm/BookingForm'
 import BookingSummary from '../components/BookingSummary/BookingSummary'
 import BookingTopbar from '../components/BookingTopbar/BookingTopbar'
 import NotFound from '../components/NotFound/NotFound'
 import { getTourById } from '../data/tours'
-import type { BookingFormValues, Tour } from '../types'
+import { useLocalStorage } from '../hooks/useLocalStorage'
+import type { Booking, BookingFormValues, Tour } from '../types'
+import { createBooking } from '../utils/createBooking'
+import { isBookingList } from '../utils/isBooking'
 import { parseCount } from '../utils/parseCount'
 import './BookingPage.css'
+
+const BOOKINGS_KEY = 'wayly-bookings'
 
 const initialValues: BookingFormValues = {
   firstName: '',
@@ -28,7 +34,23 @@ type BookingContentProps = {
 
 function BookingContent({ tour }: BookingContentProps) {
   const [values, setValues] = useState(initialValues)
-  const [isReady, setIsReady] = useState(false)
+  const [isSent, setIsSent] = useState(false)
+  const [, setBookings] = useLocalStorage<Booking[]>(BOOKINGS_KEY, [], isBookingList)
+
+  const handleSubmit = (formValues: BookingFormValues) => {
+    setBookings((prev) => [...prev, createBooking(formValues, tour)])
+    setValues(initialValues)
+    setIsSent(true)
+  }
+
+  if (isSent) {
+    return (
+      <div className="booking-page">
+        <BookingTopbar tourId={tour.id} />
+        <BookingSuccess tour={tour} />
+      </div>
+    )
+  }
 
   return (
     <div className="booking-page">
@@ -42,19 +64,12 @@ function BookingContent({ tour }: BookingContentProps) {
         </p>
 
         <div className="booking-page__layout">
-          <div>
-            <BookingForm
-              tour={tour}
-              values={values}
-              onChange={setValues}
-              onSubmit={() => setIsReady(true)}
-            />
-            {isReady && (
-              <p className="booking-page__ready" role="status">
-                Форма заполнена верно. Отправка появится на следующем этапе.
-              </p>
-            )}
-          </div>
+          <BookingForm
+            tour={tour}
+            values={values}
+            onChange={setValues}
+            onSubmit={handleSubmit}
+          />
 
           <BookingSummary
             tour={tour}
