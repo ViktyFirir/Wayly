@@ -1,8 +1,11 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import arrow from '../../assets/icons/arrow-right.svg'
 import search from '../../assets/icons/search.svg'
 import { ChevronDownIcon, SlidersIcon } from '../Icons/Icons'
 import './SearchBar.css'
+
+// пауза после последней набранной буквы, после неё поиск применяется сам
+const SEARCH_DELAY = 300
 
 type SearchBarProps = {
   /** применённый запрос: тот, по которому сейчас отфильтрован каталог */
@@ -22,19 +25,44 @@ function SearchBar({
   onSearch,
   onToggleFilters,
 }: SearchBarProps) {
-  // черновик: то, что набрано в поле; в каталог попадает только при поиске
+  // черновик: то, что набрано в поле
   const [draft, setDraft] = useState(query)
+  // последний запрос, который мы сами отправили вверх
+  const [sent, setSent] = useState(query)
+
   const [prevQuery, setPrevQuery] = useState(query)
 
-  // если применённый запрос изменился снаружи (сброс, ссылка), поле показывает его
+  // запрос изменился не нами (сброс, ссылка): поле показывает его
   if (query !== prevQuery) {
     setPrevQuery(query)
-    setDraft(query)
+    if (query !== sent) {
+      setSent(query)
+      setDraft(query)
+    }
   }
 
+  const send = (value: string) => {
+    setSent(value)
+    onSearch(value)
+  }
+
+  // динамический поиск: применяется после паузы в наборе
+  useEffect(() => {
+    const value = draft.trim()
+    if (value === sent) return
+
+    const timer = setTimeout(() => {
+      setSent(value)
+      onSearch(value)
+    }, SEARCH_DELAY)
+
+    return () => clearTimeout(timer)
+  }, [draft, sent, onSearch])
+
+  // Enter и «Найти туры» применяют запрос сразу, не дожидаясь паузы
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    onSearch(draft)
+    send(draft.trim())
   }
 
   return (
