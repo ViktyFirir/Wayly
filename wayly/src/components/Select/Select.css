@@ -1,0 +1,128 @@
+.select {
+  position: relative;
+  display: inline-block;
+  min-width: 0;
+}
+
+.select__button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 46px;
+  padding: 0 22px 0 20px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-button);
+  background: rgba(0, 0, 0, 0.2);
+  font-family: inherit;
+  font-size: var(--font-medium);
+  color: var(--color-text);
+  text-align: left;
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.select__button:hover {
+  background: rgba(0, 0, 0, 0.3);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.select__button--open,
+.select__button:focus-visible {
+  border-color: var(--color-accent);
+  outline: none;
+}
+
+.select__prefix {
+  flex-shrink: 0;
+  color: var(--color-muted);
+}
+
+.select__value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.select__chevron {
+  display: grid;
+  flex-shrink: 0;
+  color: var(--color-muted);
+  transition: transform 0.25s ease;
+}
+
+.select__button--open .select__chevron {
+  transform: rotate(180deg);
+}
+
+.select--compact .select__button {
+  min-height: 40px;
+  padding: 0 16px 0 18px;
+  font-size: var(--font-small);
+}
+
+.select__list {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 8px);
+  left: 0;
+  min-width: 100%;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border: 1px solid var(--color-line);
+  border-radius: 18px;
+  background: #302e2d;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+  animation: select-open 0.15s ease;
+}
+
+.select--right .select__list {
+  right: 0;
+  left: auto;
+}
+
+.select__option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: var(--font-medium);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.select--compact .select__option {
+  font-size: var(--font-small);
+}
+
+.select__option--active {
+  background: var(--color-hover);
+}
+
+.select__option--selected {
+  color: #8fb8d8;
+}
+
+.select__option--selected::after {
+  content: '✓';
+  font-size: 13px;
+}
+
+@keyframes select-open {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .select__chevron,
+  .select__list {
+    transition: none;
+    animation: none;
+  }
+}

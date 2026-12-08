@@ -2,16 +2,21 @@ import type { ChangeEvent } from 'react'
 import {
   durationLabels,
   durationOptions,
-  isDurationFilter,
   PRICE_LIMIT,
   PRICE_MIN,
   PRICE_STEP,
   tourTypes,
 } from '../../data/filters'
 import { typeLabels } from '../../data/labels'
-import type { TourFilters, TourType } from '../../types'
+import type { DurationFilter, TourFilters, TourType } from '../../types'
 import { formatPrice } from '../../utils/formatPrice'
+import Select, { type SelectOption } from '../Select/Select'
 import './FiltersPanel.css'
+
+const durationSelectOptions: SelectOption<DurationFilter>[] = durationOptions.map((option) => ({
+  value: option,
+  label: durationLabels[option],
+}))
 
 type FiltersPanelProps = {
   id: string
@@ -34,13 +39,6 @@ function FiltersPanel({ id, filters, onChange, onReset }: FiltersPanelProps) {
     const price = Number(event.target.value)
 
     onChange({ ...filters, maxPrice: price >= PRICE_LIMIT ? null : price })
-  }
-
-  const handleDurationChange = (event: ChangeEvent<HTMLSelectElement>) => {
-    const { value } = event.target
-    if (!isDurationFilter(value)) return
-
-    onChange({ ...filters, duration: value })
   }
 
   const sliderValue = filters.maxPrice ?? PRICE_LIMIT
@@ -90,18 +88,12 @@ function FiltersPanel({ id, filters, onChange, onReset }: FiltersPanelProps) {
           <label className="filters__label" htmlFor={`${id}-duration`}>
             Продолжительность
           </label>
-          <select
+          <Select
             id={`${id}-duration`}
-            className="filters__select"
             value={filters.duration}
-            onChange={handleDurationChange}
-          >
-            {durationOptions.map((option) => (
-              <option key={option} value={option}>
-                {durationLabels[option]}
-              </option>
-            ))}
-          </select>
+            options={durationSelectOptions}
+            onChange={(duration) => onChange({ ...filters, duration })}
+          />
         </div>
       </div>
 
