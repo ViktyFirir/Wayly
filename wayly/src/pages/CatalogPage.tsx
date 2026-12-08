@@ -1,14 +1,18 @@
 import { useState } from 'react'
+import { useSearchParams } from 'react-router'
 import EmptyResults from '../components/EmptyResults/EmptyResults'
 import FiltersPanel from '../components/FiltersPanel/FiltersPanel'
 import SearchBar from '../components/SearchBar/SearchBar'
+import SortSelect from '../components/SortSelect/SortSelect'
 import TourCard from '../components/TourCard/TourCard'
 import ViewToggle from '../components/ViewToggle/ViewToggle'
 import { tours } from '../data/tours'
 import { defaultFilters } from '../data/filters'
-import type { TourFilters, ViewMode } from '../types'
+import type { SortKey, TourFilters, ViewMode } from '../types'
+import { buildCatalogParams, parseCatalogParams } from '../utils/catalogParams'
 import { filterTours } from '../utils/filterTours'
 import { pluralize, tourForms } from '../utils/pluralize'
+import { sortTours } from '../utils/sortTours'
 import './CatalogPage.css'
 
 const FILTERS_ID = 'catalog-filters'
@@ -25,16 +29,23 @@ function countActiveFilters(filters: TourFilters): number {
 
 function CatalogPage() {
   const [view, setView] = useState<ViewMode>('grid')
-  const [filters, setFilters] = useState<TourFilters>(defaultFilters)
-  const [isFiltersOpen, setIsFiltersOpen] = useState(false)
+  const [searchParams, setSearchParams] = useSearchParams()
+  // поиск, фильтры и сортировка живут в адресе: из него же берутся при открытии ссылки
+  const { filters, sort } = parseCatalogParams(searchParams)
+  const [isFiltersOpen, setIsFiltersOpen] = useState(() => countActiveFilters(filters) > 0)
 
-  const visibleTours = filterTours(tours, filters)
+  const visibleTours = sortTours(filterTours(tours, filters), sort)
 
-  const handleSearch = (query: string) => {
-    setFilters((prev) => ({ ...prev, query: query.trim() }))
+  const updateParams = (nextFilters: TourFilters, nextSort: SortKey) => {
+    // replace: каждое движение ползунка не должно добавлять запись в историю
+    setSearchParams(buildCatalogParams(nextFilters, nextSort), { replace: true })
   }
 
-  const handleReset = () => setFilters(defaultFilters)
+  const handleSearch = (query: string) => {
+    updateParams({ ...filters, query: query.trim() }, sort)
+  }
+
+  const handleReset = () => updateParams(defaultFilters, sort)
 
   return (
     <main className="catalog">
@@ -59,7 +70,7 @@ function CatalogPage() {
         <FiltersPanel
           id={FILTERS_ID}
           filters={filters}
-          onChange={setFilters}
+          onChange={(next) => updateParams(next, sort)}
           onReset={handleReset}
         />
       )}
@@ -68,7 +79,10 @@ function CatalogPage() {
         <p className="catalog__count" aria-live="polite">
           Найдено {visibleTours.length} {pluralize(visibleTours.length, tourForms)}
         </p>
-        <ViewToggle value={view} onChange={setView} />
+        <div className="catalog__controls">
+          <SortSelect value={sort} onChange={(next) => updateParams(filters, next)} />
+          <ViewToggle value={view} onChange={setView} />
+        </div>
       </div>
 
       {visibleTours.length === 0 ? (
