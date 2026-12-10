@@ -1,0 +1,130 @@
+.slider {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-top: 48px;
+  padding: var(--spacing-xl) var(--spacing-lg);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+  border: 1px solid var(--color-line);
+  border-radius: 32px;
+  background: var(--color-footer);
+}
+
+.slider__heading {
+  margin: 0 0 var(--spacing-lg);
+  font-family: var(--font-serif);
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.slider__stage {
+  position: relative;
+  height: clamp(300px, 33vw, 370px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  perspective: 1400px;
+}
+
+.slider__slide {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: clamp(170px, 19vw, 235px);
+  aspect-ratio: 3 / 4;
+  transition:
+    transform 0.6s cubic-bezier(0.22, 0.8, 0.3, 1),
+    opacity 0.6s ease,
+    filter 0.6s ease;
+}
+
+.slider__slide--active {
+  z-index: 3;
+  transform: translate(-50%, -50%);
+}
+
+.slider__slide--prev,
+.slider__slide--next {
+  z-index: 2;
+  opacity: 0.85;
+  filter: brightness(0.7);
+}
+
+.slider__slide--prev {
+  transform: translate(-50%, -50%) translateX(-82%) translateZ(-140px) rotateY(32deg) scale(0.9);
+}
+
+.slider__slide--next {
+  transform: translate(-50%, -50%) translateX(82%) translateZ(-140px) rotateY(-32deg) scale(0.9);
+}
+
+.slider__slide--far {
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) translateZ(-320px) scale(0.7);
+}
+
+.slider__card {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 24px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+
+.slider__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.slider__card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(15, 13, 12, 0.9) 0%, transparent 55%);
+}
+
+.slider__card-info {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: var(--spacing-xl) var(--spacing-lg);
+  text-align: center;
+}
+
+.slider__card-label {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.slider__card-name {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  line-height: 1.1;
+}
+
+.slider__card-count {
+  font-size: var(--font-small);
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.slider__card:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
