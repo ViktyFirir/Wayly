@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import arrow from '../../assets/icons/arrow-right.svg'
 import './Banner.css'
 
@@ -11,10 +12,10 @@ function Banner() {
           Планируйте путешествия, открывайте мир и создавайте незабываемые
           впечатления.
         </p>
-        <a href="#" className="banner__btn">
+        <Link to="/tours" className="banner__btn">
           Начать путешествие
           <img className="banner__arrow" src={arrow} alt="" />
-        </a>
+        </Link>
       </div>
     </section>
   )

@@ -6,6 +6,7 @@ import SiteLayout from './components/SiteLayout/SiteLayout'
 import BookingPage from './pages/BookingPage'
 import CatalogPage from './pages/CatalogPage'
 import FavoritesPage from './pages/FavoritesPage'
+import HomePage from './pages/HomePage'
 import LoginPage from './pages/LoginPage'
 import NotFoundPage from './pages/NotFoundPage'
 import TourPage from './pages/TourPage'
@@ -25,7 +26,7 @@ function App() {
         </Route>
 
         <Route element={<SiteLayout />}>
-          <Route path="/" element={<CatalogPage />} />
+          <Route path="/" element={<HomePage />} />
           <Route path="/tours" element={<CatalogPage />} />
           <Route path="/tours/:id" element={<TourPage />} />
           <Route path="/login" element={<LoginPage />} />
