@@ -19,6 +19,13 @@ function RoutesSection() {
           </Link>
         </div>
       </div>
+
+      <img
+        className="routes__image"
+        src="/images/italy-town.jpg"
+        alt="Итальянский город на склоне у моря"
+        loading="lazy"
+      />
     </section>
   )
 }
