@@ -111,3 +111,5 @@ export interface TourFilters {
   maxPrice: number | null
   duration: DurationFilter
 }
+
+export type SortKey = 'popularity' | 'price-asc' | 'price-desc' | 'duration'
