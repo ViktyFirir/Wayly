@@ -100,3 +100,14 @@ export interface Booking {
   createdAt: string
   status: BookingStatus
 }
+
+export type DurationFilter = 'any' | 'short' | 'medium' | 'long'
+
+export interface TourFilters {
+  query: string
+  /** пустой массив — подходят любые типы */
+  types: TourType[]
+  /** null — цена не ограничена; 0 тут был бы настоящим ограничением «до 0 BYN» */
+  maxPrice: number | null
+  duration: DurationFilter
+}
