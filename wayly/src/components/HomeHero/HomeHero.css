@@ -186,3 +186,17 @@
   font-family: var(--font-display);
   font-size: 22px;
 }
+
+@media (max-width: 767px) {
+  .home-hero__card {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-hero__cta,
+  .home-hero__cta-icon,
+  .home-hero__card-image {
+    transition: none;
+  }
+}
