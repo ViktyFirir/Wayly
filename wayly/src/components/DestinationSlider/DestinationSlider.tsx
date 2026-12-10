@@ -48,6 +48,21 @@ function DestinationSlider() {
       aria-labelledby="destinations-title"
       onKeyDown={handleKeyDown}
     >
+      <div className="slider__backdrop" aria-hidden="true">
+        {destinations.map((destination, index) => (
+          <img
+            key={destination.id}
+            className={
+              index === active
+                ? 'slider__backdrop-image slider__backdrop-image--active'
+                : 'slider__backdrop-image'
+            }
+            src={destination.image}
+            alt=""
+          />
+        ))}
+      </div>
+
       <h2 className="slider__heading" id="destinations-title">
         Популярные направления
       </h2>
