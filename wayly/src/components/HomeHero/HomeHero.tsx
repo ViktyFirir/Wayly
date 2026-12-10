@@ -9,6 +9,9 @@ function HomeHero() {
         <span className="home-hero__word">Путешествия</span>
         <span className="visually-hidden"> по всему миру</span>
       </h1>
+
+      
+      <img className="home-hero__front" src="/images/hero-front.webp" alt="" />
     </section>
   )
 }

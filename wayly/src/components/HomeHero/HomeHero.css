@@ -14,14 +14,24 @@
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
 }
 
-/* фото занимает всю карточку */
-.home-hero__photo {
+/* фото и его передний план лежат друг на друге одинаково, между ними — надпись */
+.home-hero__photo,
+.home-hero__front {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: right center;
+}
+
+.home-hero__photo {
+  z-index: 0;
+}
+
+.home-hero__front {
+  z-index: 3;
+  pointer-events: none;
 }
 
 .home-hero::before {
