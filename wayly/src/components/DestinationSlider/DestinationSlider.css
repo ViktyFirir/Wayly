@@ -128,3 +128,80 @@
   outline: 2px solid var(--color-accent);
   outline-offset: 4px;
 }
+
+/* стеклянная панель управления под сценой */
+.slider__controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-lg);
+  width: min(100%, 420px);
+  margin: var(--spacing-lg) auto 0;
+  padding: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: var(--radius-button);
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px);
+}
+
+.slider__arrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  transition: background 0.25s ease;
+}
+
+.slider__arrow:hover {
+  background: var(--color-hover);
+}
+
+.slider__arrow:focus-visible,
+.slider__dot:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.slider__current {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.slider__current-name {
+  font-family: var(--font-serif);
+  font-size: 22px;
+}
+
+.slider__current-count {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.slider__dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: var(--spacing-lg);
+}
+
+.slider__dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease;
+}
+
+.slider__dot--active {
+  background: var(--color-text);
+  transform: scale(1.3);
+}

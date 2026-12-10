@@ -4,6 +4,7 @@ import { destinations } from '../../data/destinations'
 import { tours } from '../../data/tours'
 import { getCatalogLink } from '../../utils/catalogLink'
 import { pluralize, tourForms } from '../../utils/pluralize'
+import { ChevronLeftIcon, ChevronRightIcon } from '../Icons/Icons'
 import './DestinationSlider.css'
 
 const TOTAL = destinations.length
@@ -36,6 +37,9 @@ function DestinationSlider() {
     if (event.key === 'ArrowLeft') go(-1)
     if (event.key === 'ArrowRight') go(1)
   }
+
+  const current = destinations[active]
+  const currentCount = countTours(current.name)
 
   return (
     <section
@@ -86,6 +90,52 @@ function DestinationSlider() {
           )
         })}
       </ul>
+
+      <div className="slider__controls">
+        <button
+          className="slider__arrow"
+          type="button"
+          aria-label="Предыдущее направление"
+          onClick={() => go(-1)}
+        >
+          <ChevronLeftIcon />
+        </button>
+
+        <div className="slider__current">
+          <span className="slider__current-name">{current.name}</span>
+          <span className="slider__current-count">
+            {currentCount} {pluralize(currentCount, tourForms)}
+          </span>
+        </div>
+
+        <button
+          className="slider__arrow"
+          type="button"
+          aria-label="Следующее направление"
+          onClick={() => go(1)}
+        >
+          <ChevronRightIcon />
+        </button>
+      </div>
+
+      <div className="slider__dots">
+        {destinations.map((destination, index) => (
+          <button
+            key={destination.id}
+            className={
+              index === active ? 'slider__dot slider__dot--active' : 'slider__dot'
+            }
+            type="button"
+            aria-label={destination.name}
+            aria-current={index === active}
+            onClick={() => setActive(index)}
+          />
+        ))}
+      </div>
+
+      <p className="visually-hidden" aria-live="polite">
+        {current.name}, {active + 1} из {TOTAL}
+      </p>
     </section>
   )
 }
