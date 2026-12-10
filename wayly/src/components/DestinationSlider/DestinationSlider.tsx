@@ -1,3 +1,4 @@
+import { useState, type KeyboardEvent, type MouseEvent } from 'react'
 import { Link } from 'react-router'
 import { destinations } from '../../data/destinations'
 import { tours } from '../../data/tours'
@@ -27,11 +28,22 @@ function countTours(country: string): number {
 }
 
 function DestinationSlider() {
-  // пока активная карточка всегда первая, переключение добавим на шаге 2
-  const active = 0
+  const [active, setActive] = useState(0)
+
+  const go = (step: number) => setActive((current) => (current + step + TOTAL) % TOTAL)
+
+  const handleKeyDown = (event: KeyboardEvent<HTMLElement>) => {
+    if (event.key === 'ArrowLeft') go(-1)
+    if (event.key === 'ArrowRight') go(1)
+  }
 
   return (
-    <section className="slider" aria-labelledby="destinations-title">
+    <section
+      className="slider"
+      aria-roledescription="карусель"
+      aria-labelledby="destinations-title"
+      onKeyDown={handleKeyDown}
+    >
       <h2 className="slider__heading" id="destinations-title">
         Популярные направления
       </h2>
@@ -39,14 +51,28 @@ function DestinationSlider() {
       <ul className="slider__stage">
         {destinations.map((destination, index) => {
           const offset = getOffset(index, active)
+          const isActive = offset === 0
           const count = countTours(destination.name)
+
+          const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
+            // боковая карточка выезжает в центр, а тур открывает только центральная
+            if (isActive) return
+            event.preventDefault()
+            setActive(index)
+          }
 
           return (
             <li
               key={destination.id}
               className={`slider__slide slider__slide--${getPosition(offset)}`}
+              aria-hidden={!isActive}
             >
-              <Link to={getCatalogLink(destination.name)} className="slider__card">
+              <Link
+                to={getCatalogLink(destination.name)}
+                className="slider__card"
+                tabIndex={isActive ? 0 : -1}
+                onClick={handleClick}
+              >
                 <img className="slider__image" src={destination.image} alt="" />
                 <span className="slider__card-info">
                   <span className="slider__card-label">Направление</span>
