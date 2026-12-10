@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import { typeLabels } from '../../data/labels'
+import { useFavorites } from '../../hooks/useFavorites'
 import type { Tour, ViewMode } from '../../types'
 import { formatPrice } from '../../utils/formatPrice'
 import { dayForms, pluralize } from '../../utils/pluralize'
@@ -14,6 +15,8 @@ export type TourCardProps = {
 function TourCard({ tour, view }: TourCardProps) {
   const { id, title, country, type, days, price, image } = tour
   const href = `/tours/${id}`
+  const { favorites, toggleFavorite } = useFavorites()
+  const isFavorite = favorites.includes(id)
 
   return (
     <article className={`tour-card tour-card--${view}`}>
@@ -33,8 +36,10 @@ function TourCard({ tour, view }: TourCardProps) {
 
         <button
           type="button"
-          className="tour-card__fav"
-          aria-label="Добавить в избранное"
+          className={`tour-card__fav ${isFavorite ? 'tour-card__fav--active' : ''}`}
+          aria-label={`В избранное: ${title}`}
+          aria-pressed={isFavorite}
+          onClick={() => toggleFavorite(id)}
         >
           <span className="tour-card__heart" aria-hidden="true" />
         </button>
