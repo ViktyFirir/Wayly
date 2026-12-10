@@ -9,7 +9,7 @@ import FavoritesPage from './pages/FavoritesPage'
 import LoginPage from './pages/LoginPage'
 import NotFoundPage from './pages/NotFoundPage'
 import TourPage from './pages/TourPage'
-
+import HomeHero from './components/HomeHero/HomeHero'
 function App() {
   return (
     <>
@@ -25,6 +25,7 @@ function App() {
         </Route>
 
         <Route element={<SiteLayout />}>
+          <Route path='/test' element={<HomeHero/>}></Route>
           <Route path="/" element={<CatalogPage />} />
           <Route path="/tours" element={<CatalogPage />} />
           <Route path="/tours/:id" element={<TourPage />} />

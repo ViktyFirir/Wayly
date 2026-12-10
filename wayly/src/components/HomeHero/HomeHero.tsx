@@ -1,6 +1,10 @@
 import { Link } from 'react-router'
 import arrow from '../../assets/icons/arrow-right.svg'
+import { destinations } from '../../data/destinations'
+import { getCatalogLink } from '../../utils/catalogLink'
 import './HomeHero.css'
+
+const featured = destinations[0]
 
 function HomeHero() {
   return (
@@ -32,6 +36,12 @@ function HomeHero() {
             Подобрать тур
           </Link>
         </div>
+        
+        <Link to={getCatalogLink(featured.name)} className="home-hero__card">
+          <img className="home-hero__card-image" src={featured.image} alt="" />
+          <span className="home-hero__card-label">Популярное направление</span>
+          <span className="home-hero__card-name">{featured.name}</span>
+        </Link>
       </div>
     </section>
   )
