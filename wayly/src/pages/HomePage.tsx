@@ -1,5 +1,7 @@
 import DestinationSlider from '../components/DestinationSlider/DestinationSlider'
 import HomeHero from '../components/HomeHero/HomeHero'
+import RoutesSection from '../components/RoutesSection/RoutesSection'
+import StatsStrip from '../components/StatsStrip/StatsStrip'
 import './HomePage.css'
 
 function HomePage() {
@@ -7,6 +9,8 @@ function HomePage() {
     <main className="home">
       <HomeHero />
       <DestinationSlider />
+      <StatsStrip />
+      <RoutesSection />
     </main>
   )
 }
