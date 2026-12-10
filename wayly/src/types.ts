@@ -113,3 +113,8 @@ export interface TourFilters {
 }
 
 export type SortKey = 'popularity' | 'price-asc' | 'price-desc' | 'duration'
+
+/** Вошедший пользователь (данные хранятся только в localStorage) */
+export interface User {
+  email: string
+}
