@@ -3,8 +3,10 @@ import { Link, useLocation } from 'react-router'
 import logo from '../../assets/logo.png'
 import search from '../../assets/icons/search.svg'
 import { menu } from '../../data/menu'
+import { useAuth } from '../../hooks/useAuth'
 import type { MenuItem } from '../../types'
 import { preventDefault } from '../../utils/preventDefault'
+import { UserIcon } from '../Icons/Icons'
 import './Header.css'
 
 type LinksProps = {
@@ -64,6 +66,7 @@ function isActive(to: string, pathname: string): boolean {
 
 function Header() {
   const { pathname } = useLocation()
+  const { user } = useAuth()
   const selected =
     menu.find((item) => item.to !== undefined && isActive(item.to, pathname))
       ?.label ?? null
@@ -108,7 +111,7 @@ function Header() {
     place()
   }, [target])
 
-
+  // подписки ставим один раз при монтировании и полностью снимаем при размонтировании
   useEffect(() => {
     const place = () => placeRef.current()
     let active = true
@@ -155,9 +158,15 @@ function Header() {
         <img className="header__round-icon" src={search} alt="" />
       </button>
 
-      <button className="header__login" type="button">
-        Войти
-      </button>
+      {user === null ? (
+        <Link to="/login" className="header__login">
+          Войти
+        </Link>
+      ) : (
+        <Link to="/favorites" className="header__round" aria-label="Личный кабинет">
+          <UserIcon />
+        </Link>
+      )}
     </header>
   )
 }

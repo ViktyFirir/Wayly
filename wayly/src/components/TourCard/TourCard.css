@@ -47,7 +47,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(to top, rgba(20, 18, 16, 0.85), transparent 60%);
+  background: linear-gradient(to top, rgba(20, 18, 16, 0.92), transparent 75%);
 }
 
 .tour-card__country,
@@ -98,6 +98,11 @@
   transform: scale(0.95);
 }
 
+.tour-card__fav--active {
+  background: rgba(232, 93, 117, 0.28);
+  color: #ff7088;
+}
+
 .tour-card__caption {
   position: absolute;
   z-index: 1;
@@ -117,7 +122,8 @@
   font-size: 11px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--color-muted);
+  color: rgba(241, 236, 228, 0.85);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
 }
 
 .tour-card__title {
@@ -185,6 +191,11 @@
   background-color: currentColor;
   -webkit-mask: url('../../assets/icons/heart.svg') center / contain no-repeat;
   mask: url('../../assets/icons/heart.svg') center / contain no-repeat;
+}
+
+.tour-card__fav--active .tour-card__heart {
+  -webkit-mask-image: url('../../assets/icons/heart-filled.svg');
+  mask-image: url('../../assets/icons/heart-filled.svg');
 }
 
 .tour-card__go {

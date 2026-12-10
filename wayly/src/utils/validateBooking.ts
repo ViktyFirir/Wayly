@@ -9,7 +9,7 @@ const ADULTS_MIN = 1
 const ADULTS_MAX = 10
 const CHILDREN_MAX = 10
 
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+export const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const PHONE = /^\+375\d{9}$/
 
 /** Порядок полей в форме: по нему же выбирается первое неверное поле */
