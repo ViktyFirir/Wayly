@@ -117,3 +117,38 @@ export function BellIcon() {
     </svg>
   )
 }
+
+export function PeopleIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" {...stroke}>
+      <circle cx="9" cy="8" r="3.5" />
+      <path d="M2.5 20a6.5 6.5 0 0 1 13 0" />
+      <path d="M16 4.7a3.5 3.5 0 0 1 0 6.6M18 14.2a6.5 6.5 0 0 1 3.5 5.8" />
+    </svg>
+  )
+}
+
+export function PlaneIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" {...stroke}>
+      <path d="M21 3 3 10.5l7 2.5 2.5 7z" />
+      <path d="m10 13 4-4" />
+    </svg>
+  )
+}
+
+export function ChevronLeftIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" {...stroke}>
+      <path d="m15 5-7 7 7 7" />
+    </svg>
+  )
+}
+
+export function ChevronRightIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" {...stroke}>
+      <path d="m9 5 7 7-7 7" />
+    </svg>
+  )
+}

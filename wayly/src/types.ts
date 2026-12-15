@@ -118,3 +118,10 @@ export type SortKey = 'popularity' | 'price-asc' | 'price-desc' | 'duration'
 export interface User {
   email: string
 }
+
+/** Популярное направление на главной */
+export interface Destination {
+  id: string
+  name: string
+  image: string
+}

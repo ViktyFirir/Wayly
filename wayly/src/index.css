@@ -13,6 +13,7 @@
 
   --font-main: 'Manrope', sans-serif;
   --font-serif: 'Cormorant Garamond', serif;
+  --font-display: 'Playfair Display', 'Cormorant Garamond', serif;
   --font-small: 13px;
   --font-medium: 15px;
 
@@ -62,7 +63,7 @@ button {
   cursor: pointer;
 }
 
-
+/* виден только скринридерам */
 .visually-hidden {
   position: absolute;
   width: 1px;
