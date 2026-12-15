@@ -1,9 +1,28 @@
 import { user } from '../data/user'
+import { useBookings } from '../hooks/useBookings'
+import { useFavorites } from '../hooks/useFavorites'
+import { formatCount } from '../utils/formatCount'
 import './AccountOverviewPage.css'
 
 const PASSWORD_DOTS = '••••••••••'
 
+type Stat = {
+  value: number
+  label: string
+}
+
 function AccountOverviewPage() {
+  const { bookings } = useBookings()
+  const { favorites } = useFavorites()
+
+  const activeBookings = bookings.filter((booking) => booking.status !== 'cancelled')
+
+  const stats: Stat[] = [
+    { value: activeBookings.length, label: 'Активные бронирования' },
+    { value: user.visitedCountries, label: 'Посещённых стран' },
+    { value: favorites.length, label: 'Туров в избранном' },
+  ]
+
   return (
     <main className="overview">
       <header className="overview__header">
@@ -53,6 +72,15 @@ function AccountOverviewPage() {
           </button>
         </section>
       </div>
+
+      <ul className="overview__stats">
+        {stats.map((stat) => (
+          <li key={stat.label} className="overview__stat">
+            <span className="overview__stat-value">{formatCount(stat.value)}</span>
+            <span className="overview__stat-label">{stat.label}</span>
+          </li>
+        ))}
+      </ul>
     </main>
   )
 }
