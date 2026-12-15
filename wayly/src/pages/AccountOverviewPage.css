@@ -46,6 +46,7 @@
 
 .overview__top {
   display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
   align-items: start;
   gap: var(--spacing-xl);
   margin-bottom: var(--spacing-xl);
@@ -99,6 +100,40 @@
   color: var(--color-text);
   font-size: 12px;
   cursor: pointer;
+}
+
+.overview__payment {
+  padding: var(--spacing-xl);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.overview__label {
+  margin: 0 0 6px;
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+.overview__card {
+  margin: 0 0 var(--spacing-xl);
+  font-size: var(--font-medium);
+  letter-spacing: 0.08em;
+}
+
+.overview__card-btn {
+  padding: 12px 24px;
+  border: 0;
+  border-radius: var(--radius-button);
+  background: var(--color-accent);
+  color: var(--color-text);
+  font-size: var(--font-small);
+  cursor: pointer;
+  transition: filter 0.25s ease;
+}
+
+.overview__card-btn:hover {
+  filter: brightness(1.15);
 }
 
 .overview__edit:focus-visible,

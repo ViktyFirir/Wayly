@@ -41,6 +41,17 @@ function AccountOverviewPage() {
             </button>
           </div>
         </section>
+
+        <section className="overview__payment" aria-labelledby="payment-title">
+          <h2 className="overview__heading" id="payment-title">
+            Платёжные данные
+          </h2>
+          <p className="overview__label">Номер карты</p>
+          <p className="overview__card">•••• •••• •••• {user.cardLast4}</p>
+          <button className="overview__card-btn" type="button">
+            Изменить карту
+          </button>
+        </section>
       </div>
     </main>
   )
