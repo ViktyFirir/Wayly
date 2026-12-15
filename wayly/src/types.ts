@@ -110,6 +110,16 @@ export interface Session {
   email: string
 }
 
+/** Профиль для личного кабинета (пока один пользователь из макета) */
+export interface User {
+  firstName: string
+  lastName: string
+  email: string
+  phone: string
+  cardLast4: string
+  visitedCountries: number
+}
+
 /** Популярное направление на главной */
 export interface Destination {
   id: string
