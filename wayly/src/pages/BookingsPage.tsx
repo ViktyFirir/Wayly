@@ -10,9 +10,10 @@ import './BookingsPage.css'
 
 type BookingItemProps = {
   booking: Booking
+  onCancel: (id: string) => void
 }
 
-function BookingItem({ booking }: BookingItemProps) {
+function BookingItem({ booking, onCancel }: BookingItemProps) {
   const tour = getTourById(booking.tourId)
   const title = tour === undefined ? 'Тур больше недоступен' : tour.title
   const status = bookingStatuses[booking.status]
@@ -36,6 +37,17 @@ function BookingItem({ booking }: BookingItemProps) {
       <p className="bookings__price">{formatPrice(booking.totalPrice)}</p>
 
       <span className={`bookings__badge bookings__badge--${status.tone}`}>{status.label}</span>
+
+      {booking.status !== 'cancelled' && (
+        <button
+          className="bookings__cancel"
+          type="button"
+          aria-label={`Отменить бронь: ${title}`}
+          onClick={() => onCancel(booking.id)}
+        >
+          Отменить
+        </button>
+      )}
     </li>
   )
 }
@@ -44,9 +56,10 @@ type SectionProps = {
   title: string
   id: string
   items: Booking[]
+  onCancel: (id: string) => void
 }
 
-function BookingsSection({ title, id, items }: SectionProps) {
+function BookingsSection({ title, id, items, onCancel }: SectionProps) {
   return (
     <section className="bookings__panel" aria-labelledby={id}>
       <div className="bookings__panel-head">
@@ -58,7 +71,7 @@ function BookingsSection({ title, id, items }: SectionProps) {
 
       <ul className="bookings__list">
         {items.map((booking) => (
-          <BookingItem key={booking.id} booking={booking} />
+          <BookingItem key={booking.id} booking={booking} onCancel={onCancel} />
         ))}
       </ul>
     </section>
@@ -66,7 +79,7 @@ function BookingsSection({ title, id, items }: SectionProps) {
 }
 
 function BookingsPage() {
-  const { bookings } = useBookings()
+  const { bookings, cancelBooking } = useBookings()
 
   // новые заявки сверху
   const sorted = [...bookings].reverse()
@@ -96,6 +109,7 @@ function BookingsPage() {
           title="Активные бронирования"
           id="active-title"
           items={active}
+          onCancel={cancelBooking}
         />
       )}
 
@@ -104,6 +118,7 @@ function BookingsPage() {
           title="История бронирований"
           id="history-title"
           items={history}
+          onCancel={cancelBooking}
         />
       )}
     </main>
