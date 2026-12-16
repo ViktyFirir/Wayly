@@ -1,9 +1,12 @@
 import { createContext } from 'react'
-import type { Session } from '../types'
+import type { Account, Session } from '../types'
 
 export type AuthContextValue = {
   user: Session | null
-  login: (email: string) => void
+  findAccount: (email: string) => Account | undefined
+  login: (session: Session) => void
+  /** сохраняет аккаунт и сразу входит в него */
+  register: (account: Account) => void
   logout: () => void
 }
 

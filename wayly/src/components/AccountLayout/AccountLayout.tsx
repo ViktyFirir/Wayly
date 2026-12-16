@@ -7,6 +7,7 @@ import {
   BellIcon,
   CalendarIcon,
   ChatIcon,
+  ChevronLeftIcon,
   HeartIcon,
   HomeIcon,
   UserIcon,
@@ -43,6 +44,11 @@ function AccountLayout() {
     <div className="account">
       <div className="account__frame">
         <aside className="account__sidebar">
+          <Link to="/" className="account__back">
+            <ChevronLeftIcon />
+            На сайт
+          </Link>
+
           <Link to="/" className="account__brand">
             <span className="account__logo">Wayly</span>
             <span className="account__caption">Личный кабинет</span>
