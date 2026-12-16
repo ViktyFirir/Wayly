@@ -1,8 +1,8 @@
 import { createContext } from 'react'
-import type { User } from '../types'
+import type { Session } from '../types'
 
 export type AuthContextValue = {
-  user: User | null
+  user: Session | null
   login: (email: string) => void
   logout: () => void
 }

@@ -163,7 +163,7 @@ function Header() {
           Войти
         </Link>
       ) : (
-        <Link to="/favorites" className="header__round" aria-label="Личный кабинет">
+        <Link to="/account" className="header__round" aria-label="Личный кабинет">
           <UserIcon />
         </Link>
       )}

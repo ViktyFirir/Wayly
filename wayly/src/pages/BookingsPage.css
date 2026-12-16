@@ -1,0 +1,217 @@
+.bookings__header {
+  margin-bottom: var(--spacing-xl);
+}
+
+.bookings__eyebrow {
+  margin: 0 0 var(--spacing-xs);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.bookings__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(36px, 6vw, 56px);
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.bookings__subtitle {
+  margin: var(--spacing-xs) 0 0;
+  font-size: var(--font-small);
+  color: var(--color-muted);
+}
+
+.bookings__panel {
+  margin-bottom: var(--spacing-xl);
+  padding: var(--spacing-xl);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.bookings__panel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-lg);
+}
+
+.bookings__heading {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 500;
+}
+
+.bookings__count {
+  margin: 0;
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+.bookings__list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bookings__item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto auto;
+  align-items: center;
+  gap: var(--spacing-lg);
+  padding: 12px var(--spacing-lg);
+  border: 1px solid var(--color-line);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.bookings__thumb {
+  width: 72px;
+  height: 56px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.bookings__thumb--empty {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.bookings__tour {
+  margin: 0 0 4px;
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.bookings__meta {
+  margin: 0;
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+.bookings__price {
+  margin: 0;
+  font-size: var(--font-small);
+  white-space: nowrap;
+}
+
+.bookings__badge {
+  padding: 6px 14px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-button);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.bookings__badge--success {
+  border-color: rgba(90, 160, 120, 0.5);
+  background: rgba(90, 160, 120, 0.15);
+  color: #9fd6b4;
+}
+
+.bookings__badge--warning {
+  border-color: rgba(200, 160, 80, 0.5);
+  background: rgba(200, 160, 80, 0.15);
+  color: #e0c27a;
+}
+
+.bookings__badge--danger {
+  border-color: rgba(190, 90, 90, 0.5);
+  background: rgba(190, 90, 90, 0.15);
+  color: #e3a0a0;
+}
+
+.bookings__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-lg);
+  padding: 48px var(--spacing-lg);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  background: rgba(255, 255, 255, 0.03);
+  text-align: center;
+}
+
+.bookings__empty-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 32px;
+}
+
+.bookings__empty-text {
+  margin: 0;
+  font-size: var(--font-medium);
+  color: var(--color-muted);
+}
+
+.bookings__link {
+  padding: 12px 28px;
+  border: 1px solid var(--color-text);
+  border-radius: var(--radius-button);
+  font-size: var(--font-medium);
+  transition: background 0.25s ease;
+}
+
+.bookings__link:hover {
+  background: var(--color-hover);
+}
+
+.bookings__link:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.bookings__cancel {
+  padding: 8px 18px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-button);
+  background: transparent;
+  color: var(--color-text);
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+.bookings__cancel:hover {
+  background: var(--color-hover);
+}
+
+.bookings__cancel:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 1099px) {
+  .bookings__item {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .bookings__price {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 599px) {
+  .bookings__panel {
+    padding: var(--spacing-lg);
+  }
+
+  .bookings__item {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .bookings__price,
+  .bookings__badge,
+  .bookings__cancel {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+}

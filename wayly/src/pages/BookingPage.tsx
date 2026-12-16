@@ -6,14 +6,11 @@ import BookingSummary from '../components/BookingSummary/BookingSummary'
 import BookingTopbar from '../components/BookingTopbar/BookingTopbar'
 import NotFound from '../components/NotFound/NotFound'
 import { getTourById } from '../data/tours'
-import { useLocalStorage } from '../hooks/useLocalStorage'
-import type { Booking, BookingFormValues, Tour } from '../types'
+import { useBookings } from '../hooks/useBookings'
+import type { BookingFormValues, Tour } from '../types'
 import { createBooking } from '../utils/createBooking'
-import { isBookingList } from '../utils/isBooking'
 import { parseCount } from '../utils/parseCount'
 import './BookingPage.css'
-
-const BOOKINGS_KEY = 'wayly-bookings'
 
 const initialValues: BookingFormValues = {
   firstName: '',
@@ -35,10 +32,10 @@ type BookingContentProps = {
 function BookingContent({ tour }: BookingContentProps) {
   const [values, setValues] = useState(initialValues)
   const [isSent, setIsSent] = useState(false)
-  const [, setBookings] = useLocalStorage<Booking[]>(BOOKINGS_KEY, [], isBookingList)
+  const { addBooking } = useBookings()
 
   const handleSubmit = (formValues: BookingFormValues) => {
-    setBookings((prev) => [...prev, createBooking(formValues, tour)])
+    addBooking(createBooking(formValues, tour))
     setValues(initialValues)
     setIsSent(true)
   }

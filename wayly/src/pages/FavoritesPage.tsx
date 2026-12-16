@@ -42,7 +42,7 @@ function FavoritesPage() {
 
         {tours.length === 0 ? (
           <div className="favorites__empty">
-            <p className="favorites__empty-title">В избранном пока пусто</p>
+            <p className="favorites__empty-title">Здесь пока ничего нет</p>
             <p className="favorites__empty-text">
               Нажмите на сердечко у тура в каталоге, и он появится здесь.
             </p>
