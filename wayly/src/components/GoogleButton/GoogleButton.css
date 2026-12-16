@@ -1,0 +1,12 @@
+.google-button {
+  display: flex;
+  justify-content: center;
+  min-height: 44px;
+}
+
+.google-button__hint {
+  margin: 0;
+  text-align: center;
+  font-size: var(--font-small);
+  color: var(--color-muted);
+}

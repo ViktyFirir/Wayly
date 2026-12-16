@@ -1,0 +1,35 @@
+.auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.auth-field__label {
+  font-size: var(--font-small);
+  color: var(--color-muted);
+}
+
+.auth-field__input {
+  height: 46px;
+  padding: 0 16px;
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--color-text);
+  font-size: var(--font-medium);
+}
+
+.auth-field__input:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.auth-field__input[aria-invalid='true'] {
+  border-color: #e58b8d;
+}
+
+.auth-field__error {
+  margin: 0;
+  font-size: var(--font-small);
+  color: #e58b8d;
+}
