@@ -81,6 +81,17 @@ function AccountOverviewPage() {
           </li>
         ))}
       </ul>
+
+      <section className="overview__banner" aria-labelledby="banner-title">
+        <img className="overview__banner-image" src="/images/santorini-flowers.jpg" alt="" />
+        <div className="overview__banner-copy">
+          <p className="overview__banner-label">Wayly Journeys</p>
+          <h2 className="overview__banner-title" id="banner-title">
+            Мир ближе, чем кажется
+          </h2>
+          <p className="overview__banner-text">Время выбрать следующее направление</p>
+        </div>
+      </section>
     </main>
   )
 }
