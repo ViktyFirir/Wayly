@@ -3,7 +3,9 @@ import AccountLayout from './components/AccountLayout/AccountLayout'
 import RequireAuth from './components/RequireAuth/RequireAuth'
 import ScrollToTop from './components/ScrollToTop/ScrollToTop'
 import SiteLayout from './components/SiteLayout/SiteLayout'
+import AccountOverviewPage from './pages/AccountOverviewPage'
 import BookingPage from './pages/BookingPage'
+import BookingsPage from './pages/BookingsPage'
 import CatalogPage from './pages/CatalogPage'
 import FavoritesPage from './pages/FavoritesPage'
 import HomePage from './pages/HomePage'
@@ -20,8 +22,10 @@ function App() {
         <Route path="/booking/:id" element={<BookingPage />} />
 
         <Route element={<RequireAuth />}>
-          <Route element={<AccountLayout />}>
-            <Route path="/favorites" element={<FavoritesPage />} />
+          <Route path="/account" element={<AccountLayout />}>
+            <Route index element={<AccountOverviewPage />} />
+            <Route path="bookings" element={<BookingsPage />} />
+            <Route path="favorites" element={<FavoritesPage />} />
           </Route>
         </Route>
 

@@ -21,9 +21,9 @@ type AccountItem = {
 }
 
 const items: AccountItem[] = [
-  { label: 'Главная', icon: <HomeIcon />, to: '/' },
-  { label: 'Брони', icon: <CalendarIcon /> },
-  { label: 'Избранное', icon: <HeartIcon />, to: '/favorites' },
+  { label: 'Главная', icon: <HomeIcon />, to: '/account' },
+  { label: 'Брони', icon: <CalendarIcon />, to: '/account/bookings' },
+  { label: 'Избранное', icon: <HeartIcon />, to: '/account/favorites' },
   { label: 'Чат с менеджером', icon: <ChatIcon /> },
   { label: 'Мои поездки', icon: <BagIcon /> },
   { label: 'Изменить информацию', icon: <UserIcon /> },
