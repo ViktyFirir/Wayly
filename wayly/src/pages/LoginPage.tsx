@@ -11,7 +11,7 @@ function LoginPage() {
   const [password, setPassword] = useState('')
   const [submitted, setSubmitted] = useState(false)
 
-  if (user !== null) return <Navigate to="/favorites" replace />
+  if (user !== null) return <Navigate to="/account" replace />
 
   const errors = validateLogin(email.trim(), password)
   const visible: LoginErrors = submitted ? errors : {}
@@ -23,7 +23,7 @@ function LoginPage() {
     if (errors.email !== undefined || errors.password !== undefined) return
 
     login(email.trim())
-    void navigate('/favorites')
+    void navigate('/account')
   }
 
   return (
