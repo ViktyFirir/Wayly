@@ -1,3 +1,4 @@
+
 .home-hero {
   position: relative;
   isolation: isolate;
@@ -12,9 +13,9 @@
   border: 1px solid var(--color-line);
   border-radius: 32px;
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+  box-sizing: border-box;
 }
 
-/* фото и его передний план лежат друг на друге одинаково, между ними — надпись */
 .home-hero__photo,
 .home-hero__front {
   position: absolute;
@@ -27,6 +28,7 @@
 
 .home-hero__photo {
   z-index: 0;
+  filter: brightness(0.78) saturate(0.78);
 }
 
 .home-hero__front {
@@ -40,8 +42,16 @@
   z-index: 1;
   inset: 0;
   background:
-    linear-gradient(to top, rgba(20, 18, 17, 0.55), transparent 42%),
-    linear-gradient(to right, rgba(20, 18, 17, 0.35), transparent 55%);
+    linear-gradient(
+      to top,
+      rgba(15, 13, 17, 0.68),
+      rgba(15, 13, 17, 0.12) 65%
+    ),
+    linear-gradient(
+      to right,
+      rgba(15, 13, 17, 0.25),
+      rgba(15, 13, 17, 0.08)
+    );
 }
 
 .home-hero__title {
@@ -52,18 +62,30 @@
   left: 0;
   margin: 0;
   text-align: center;
-  white-space: nowrap;
 }
 
 .home-hero__word {
+  display: block;
   font-family: var(--font-display);
   font-size: clamp(40px, 12.8cqw, 210px);
   font-weight: 400;
   line-height: 1;
   letter-spacing: -0.01em;
   text-transform: uppercase;
-  color: #fff;
-  text-shadow: 0 8px 40px rgba(0, 0, 0, 0.18);
+  color: #f5f0e9;
+  text-shadow: 0 8px 40px rgba(0, 0, 0, 0.3);
+  white-space: nowrap;
+}
+
+.home-hero__subtitle {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--font-display);
+  font-size: clamp(18px, 2.5cqw, 32px);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.85);
+  text-align: center;
 }
 
 .home-hero__bottom {
@@ -88,17 +110,17 @@
   font-size: clamp(22px, 3.2cqw, 36px);
   line-height: 1.15;
   text-transform: uppercase;
-  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.35);
+  color: #f5f0e9;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.45);
 }
 
-/* белая «пилюля» с тёмным кружком, как на референсе */
 .home-hero__cta {
   display: inline-flex;
   align-items: center;
   gap: 14px;
   padding: 5px 24px 5px 5px;
   border-radius: var(--radius-button);
-  background: #fff;
+  background: #f5f0e9;
   color: #151312;
   font-size: 12px;
   font-weight: 400;
@@ -131,8 +153,6 @@
   outline-offset: 3px;
 }
 
-
-/* маленькая карточка справа внизу*/
 .home-hero__card {
   position: relative;
   display: flex;
@@ -162,7 +182,11 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(15, 13, 12, 0.8), transparent 65%);
+  background: linear-gradient(
+    to top,
+    rgba(15, 13, 12, 0.8),
+    transparent 65%
+  );
 }
 
 .home-hero__card:hover .home-hero__card-image {
@@ -188,8 +212,28 @@
 }
 
 @media (max-width: 767px) {
+  .home-hero {
+    min-height: 600px;
+  }
+
+  .home-hero__title {
+    top: 18%;
+  }
+
+  .home-hero__word {
+    font-size: clamp(36px, 12cqw, 80px);
+  }
+
+  .home-hero__subtitle {
+    font-size: 18px;
+  }
+
   .home-hero__card {
     display: none;
+  }
+
+  .home-hero__tagline {
+    font-size: clamp(20px, 5cqw, 28px);
   }
 }
 
