@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { Link, NavLink, Outlet, useNavigate } from 'react-router'
 import { useAuth } from '../../hooks/useAuth'
+import AccountTopbar from '../AccountTopbar/AccountTopbar'
 import {
   BagIcon,
   BellIcon,
@@ -88,6 +89,7 @@ function AccountLayout() {
         </aside>
 
         <div className="account__main">
+          <AccountTopbar />
           <Outlet />
         </div>
       </div>
